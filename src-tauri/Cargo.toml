@@ -1,0 +1,25 @@
+[package]
+name = "llm-context-manager"
+version = "0.1.0"
+description = "A Tauri App for managing LLM context windows"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = [] }
+tauri-plugin-shell = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+sysinfo = "0.30"
+regex = "1.10"
+chrono = { version = "0.4", features = ["serde", "utc"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
